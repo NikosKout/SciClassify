@@ -71,8 +71,7 @@ debug/                   # Exported logs from UI
 app.py                   # Streamlit interface
 requirements.txt
 README.md
-
----
+```
 
 ##  Author
 
