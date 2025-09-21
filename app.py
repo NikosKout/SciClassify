@@ -16,7 +16,7 @@ MERGED_JSON_PATH = "results/merged_final_data.json"
 
 # App config
 st.set_page_config(page_title="SciClassify", layout="wide")
-st.title("📚 SciClassify — Explore & Classify Scientific Papers")
+st.title(" SciClassify — Explore & Classify Scientific Papers")
 
 # Store session state
 if "fetched_papers" not in st.session_state:
@@ -26,14 +26,14 @@ if "local_papers" not in st.session_state:
 
 # === Tabs ===
 tab1, tab2, tab3 = st.tabs([
-    "🔎 Search arXiv",
-    "🧠 Classify Papers",
-    "🔍 Search in Local DB"
+    " Search arXiv",
+    " Classify Papers",
+    " Search in Local DB"
 ])
 
 # === Tab 1: Search arXiv ===
 with tab1:
-    st.subheader("🔎 Search Scientific Papers from arXiv")
+    st.subheader(" Search Scientific Papers from arXiv")
     query = st.text_input("Enter search term (e.g. 'graph neural networks')", value="graph neural networks")
     num_results = st.slider("Number of results", 1, 25, 10)
 
@@ -43,7 +43,7 @@ with tab1:
             st.session_state["fetched_papers"] = results
 
         if results:
-            st.success(f"✅ Found {len(results)} papers from arXiv.")
+            st.success(f" Found {len(results)} papers from arXiv.")
             export_to_json(results, filename=f"arxiv_{query.replace(' ', '_')}")
             df = pd.DataFrame([{
                 "Title": r["title"],
@@ -52,11 +52,11 @@ with tab1:
             } for r in results])
             st.dataframe(df)
         else:
-            st.warning("⚠️ No results returned from arXiv.")
+            st.warning(" No results returned from arXiv.")
 
 # === Tab 2: Classify ===
 with tab2:
-    st.subheader("🧠 Zero-Shot Classification")
+    st.subheader(" Zero-Shot Classification")
 
     source = st.radio("Choose papers to classify:", ["Fetched from arXiv", "Static (local file)"])
     labels_input = st.text_input("Enter category/label(s), comma-separated:", value="Graph Neural Networks, Medical Imaging")
@@ -98,14 +98,14 @@ with tab2:
 
                     if matches:
                         export_to_json(classified, filename=f"classified_{label_tag}")
-                        st.success(f"✅ {len(matches)} papers matched.")
+                        st.success(f" {len(matches)} papers matched.")
                         st.dataframe(pd.DataFrame(matches))
                     else:
-                        st.warning("⚠️ No matches found above the threshold.")
+                        st.warning(" No matches found above the threshold.")
 
 # === Tab 3: Search in Local DB ===
 with tab3:
-    st.subheader("🔍 Search in Local (SQLite) DB")
+    st.subheader(" Search in Local (SQLite) DB")
 
     query = st.text_input("Search term (e.g. 'transformer')")
     field = st.radio("Search in:", ["title", "keywords"])
@@ -118,7 +118,7 @@ with tab3:
                 results = search_by_text(DB_PATH, query=query, field=field)
                 if results:
                     export_to_json(results, filename=f"search_{field}_{query.replace(' ', '_')}")
-                    st.success(f"✅ Found {len(results)} matching papers.")
+                    st.success(f" Found {len(results)} matching papers.")
                     df = pd.DataFrame([{
                         "File": r["file"],
                         "Title": r["title"],
@@ -126,4 +126,4 @@ with tab3:
                     } for r in results])
                     st.dataframe(df)
                 else:
-                    st.warning("⚠️ No results found.")
+                    st.warning(" No results found.")

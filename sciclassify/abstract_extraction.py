@@ -24,7 +24,7 @@ def extract_text_from_first_pages(path: str, num_pages: int = 1) -> str:
         return text
 
     except Exception as e:
-        print(f"⚠️ Failed to extract text from {path}: {e}")
+        print(f" Failed to extract text from {path}: {e}")
         return ""
 
 
@@ -84,7 +84,7 @@ def process_abstracts_folder(folder_path: str, output_path: str = "../results/ex
             })
 
         except Exception as e:
-            print(f"⚠️ Error processing {filename}: {e}")
+            print(f" Error processing {filename}: {e}")
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
 

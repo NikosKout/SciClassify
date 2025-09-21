@@ -71,3 +71,11 @@ debug/                   # Exported logs from UI
 app.py                   # Streamlit interface
 requirements.txt
 README.md
+
+---
+
+##  Author
+
+>  Built by [Nikos Kout](https://github.com/NikosKout)  
+>  [GitHub](https://github.com/NikosKout)
+
