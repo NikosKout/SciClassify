@@ -37,11 +37,37 @@ SciClassify is a modular, NLP-based pipeline that allows users to:
 > First, clone the repo and install dependencies.
 
 ```bash
-git clone https://github.com/NikosKout/sciclassify.git
+git clone https://github.com/NikosKout/SciClassify.git
 cd sciclassify
 python -m venv venv
 source venv/bin/activate    # or `venv\Scripts\activate` on Windows
 pip install -r requirements.txt
+```
 
-Then run the Streamlit UI:
+##  Run the Streamlit UI:
+
+```bash
 streamlit run app.py
+```
+
+## Project Structure
+
+```bash
+sciclassify/
+├── __init__.py
+├── api.py               # (optional FastAPI backend)
+├── arxiv_fetcher.py     # live paper search from arXiv
+├── abstract_extraction.py
+├── classification.py
+├── merging.py
+├── pdf_extraction.py
+├── storage.py           # JSON, SQLite, export
+├── text_cleaning.py
+├── utils.py             # (optional: helper functions)
+
+data/                    # Static PDFs (for benchmarking)
+results/                 # Merged JSONs, SQLite DB
+debug/                   # Exported logs from UI
+app.py                   # Streamlit interface
+requirements.txt
+README.md
